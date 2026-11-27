@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#F2EADB">
-  <title>Название кофейни</title>
+  <meta name="theme-color" content="#F4EFE7">
+  <title>Artvic Coffee</title>
 
   <!-- ============================================================
        НАСТРОЙКИ. Здесь меняются название, ссылки, график и меню.
@@ -85,15 +85,16 @@
   <style>
     /* ============ ЦВЕТА И ШРИФТЫ: меняются здесь ============ */
     :root {
-      --paper:   #F2EADB;  /* фон страницы */
-      --paper-2: #E9DDC8;  /* второй оттенок бумаги: фон блока «Как нас найти», заглушки фото */
-      --ink:     #2A1A12;  /* тёмно-коричневый: текст, тёмные блоки */
-      --accent:  #A9412F;  /* терракотовый акцент, используется редко */
-      --muted:   #66564B;  /* приглушённый текст (описания, слоган) */
-      --paper-dim: rgba(242, 234, 219, 0.78); /* приглушённый текст на тёмном */
+      --paper:   #F4EFE7;  /* фон страницы */
+      --paper-2: #E9E0D3;  /* второй оттенок бумаги: фон блока «Как нас найти», заглушки фото */
+      --ink:     #2B1D17;  /* тёмно-коричневый: текст, тёмные блоки */
+      --accent:  #B0352B;  /* цвет клубники: главная кнопка, нажатие на «+». Используется редко */
+      --muted:   #6A5A50;  /* приглушённый текст (описания, слоган) */
+      --paper-dim: rgba(244, 239, 231, 0.78); /* приглушённый текст на тёмном */
       --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
       --sans: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
       --gutter: clamp(20px, 5vw, 64px);
+      --corner: clamp(48px, 10vw, 140px); /* скругление одного угла у фото. Поставь 0px, чтобы убрать */
     }
 
     /* ============ Основа ============ */
@@ -185,9 +186,12 @@
     }
 
     /* ============ Первый экран ============ */
-    .hero { display: grid; overflow: hidden; background: var(--paper); }
-    .hero > * { min-width: 0; }
-    .hero-text { padding: clamp(40px, 10vw, 72px) var(--gutter) 36px; align-self: center; }
+    .hero { position: relative; overflow: hidden; background: var(--paper); }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      padding-block: clamp(40px, 10vw, 72px) 36px;
+    }
     .hero h1 {
       margin: 0 0 20px;
       font: 600 clamp(3.75rem, 18vw, 7rem)/0.9 var(--serif);
@@ -209,20 +213,28 @@
     }
 
     /* На телефоне фото идёт от края до края под текстом */
-    .hero-photo { --ratio: 120%; }
-    .hero-photo img { object-position: 50% 40%; }
+    .hero-photo { --ratio: 125%; border-top-left-radius: var(--corner); }
+    .hero-photo img { object-position: 75% 40%; } /* держим в кадре вывеску ARTVIC */
     .hero.no-photo .hero-photo { display: none; }
 
+    /* На компьютере: текст стоит на одной линии с остальными блоками, фото справа на всю высоту */
     @media (min-width: 900px) {
       .hero {
-        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+        display: flex;
+        align-items: center;
         min-height: 100vh;
-        min-height: 100svh;
+        min-height: clamp(560px, 100svh, 1000px);
       }
-      .hero.no-photo { grid-template-columns: 1fr; }
-      .hero-text { padding: 64px var(--gutter); }
-      .hero h1 { font-size: clamp(5.5rem, 9.5vw, 9rem); }
-      .hero-photo { min-height: 560px; }
+      .hero-inner { padding-block: 72px; }
+      .hero-text { max-width: min(560px, calc(60vw - 160px)); }
+      .hero.no-photo .hero-text { max-width: none; }
+      .hero-photo {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 40%;
+      }
       .hero-photo::before { display: none; }
     }
 
@@ -236,8 +248,8 @@
     #menu-root { grid-area: list; }
     .gallery { grid-area: photo; display: grid; gap: 16px; max-width: 480px; }
     .gallery:empty { display: none; }
-    .gallery .photo { --ratio: 100%; }
-    .gallery .photo img { object-position: 50% 62%; }
+    .gallery .photo { --ratio: 125%; border-top-right-radius: var(--corner); }
+    .gallery .photo img { object-position: 50% 55%; }
     @media (min-width: 900px) {
       .menu-grid {
         grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
@@ -248,7 +260,6 @@
         align-items: start;
       }
       .gallery { max-width: none; position: sticky; top: 24px; }
-      .gallery .photo { --ratio: 125%; }
     }
 
     #menu-root .card {
@@ -279,7 +290,7 @@
       content: "";
       order: 2;
       flex: 1 1 12px;
-      border-bottom: 2px dotted rgba(42, 26, 18, 0.45);
+      border-bottom: 2px dotted rgba(43, 29, 23, 0.45);
       transform: translateY(-2px);
     }
     .menu-price {
@@ -343,7 +354,7 @@
       gap: 2px 16px;
       align-items: center;
       padding: 14px 0;
-      border-bottom: 1px solid rgba(242, 234, 219, 0.22);
+      border-bottom: 1px solid rgba(244, 239, 231, 0.22);
     }
     .cart-name { grid-column: 1 / -1; font-weight: 500; }
     .qty { display: flex; align-items: center; }
@@ -388,7 +399,7 @@
       max-width: 30em;
       font: 500 clamp(1.5rem, 3.2vw, 2.1rem)/1.3 var(--serif);
     }
-    .about-photo { --ratio: 75%; margin-top: 32px; max-width: 560px; }
+    .about-photo { --ratio: 75%; margin-top: 32px; max-width: 560px; border-bottom-left-radius: var(--corner); }
 
     /* ============ Как нас найти ============ */
     .where { background: var(--paper-2); }
@@ -420,7 +431,7 @@
       content: "";
       order: 2;
       flex: 1 1 16px;
-      border-bottom: 2px dotted rgba(42, 26, 18, 0.45);
+      border-bottom: 2px dotted rgba(43, 29, 23, 0.45);
       transform: translateY(-2px);
     }
     .hours-row strong { order: 3; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -456,13 +467,15 @@
 <body>
 
   <header class="hero" id="top">
-    <div class="hero-text">
-      <h1 data-fill="name"></h1>
-      <p class="slogan" id="slogan"></p>
-      <div class="hero-buttons">
-        <a class="btn btn-primary" data-link="whatsapp" target="_blank" rel="noopener">Написать в WhatsApp</a>
-        <a class="btn" data-link="telegram" target="_blank" rel="noopener">Написать в Telegram</a>
-        <a class="btn" data-link="phone">Позвонить</a>
+    <div class="wrap hero-inner">
+      <div class="hero-text">
+        <h1 data-fill="name"></h1>
+        <p class="slogan" id="slogan"></p>
+        <div class="hero-buttons">
+          <a class="btn btn-primary" data-link="whatsapp" target="_blank" rel="noopener">Написать в WhatsApp</a>
+          <a class="btn" data-link="telegram" target="_blank" rel="noopener">Написать в Telegram</a>
+          <a class="btn" data-link="phone">Позвонить</a>
+        </div>
       </div>
     </div>
     <figure class="photo hero-photo" id="hero-photo"><img id="hero-img" alt=""></figure>
@@ -661,6 +674,10 @@
   <script>
     (function () {
       const P = (typeof SETTINGS !== "undefined" && SETTINGS.photos) || {};
+
+      // Убираем лишнюю запятую или пробел в конце адреса, если они остались в настройках
+      const addr = document.getElementById("address");
+      addr.textContent = addr.textContent.replace(/[\s,;]+$/, "");
 
       function loadImg(img, src, alt, onFail, onOk, lazy) {
         img.addEventListener("error", onFail, { once: true });
